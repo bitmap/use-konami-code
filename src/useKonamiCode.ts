@@ -28,14 +28,10 @@ export function useKonamiCode(
     }
 
     if (buffer.current.length === sequence.length) {
-      const bufferString = buffer.current.toString()
-      const sequenceString = sequence.toString()
-
-      if (sequenceString === bufferString) {
-        callback()
-      }
+      callback()
+      buffer.current = []
     }
-  }, [sequence])
+  }, [callback, sequence])
 
 
   useEffect(() => {
